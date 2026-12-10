@@ -1,6 +1,7 @@
 # DOM Graph-Based Weisfeiler-Lehman Features for Phishing Webpage Detection
+# DOM Graph-Based Weisfeiler-Lehman Features for Phishing Webpage Detection
 
-**English** | [한국어](README.ko.md)
+**English** | [한국어](README.md)
 
 Code for the thesis **"DOM Graph-Based Weisfeiler-Lehman Features for Phishing Webpage Detection: Generalization to LLM-Generated Phishing and Structural Analysis"** (Dept. of Computer and Software, Hanyang University).
 
@@ -25,8 +26,8 @@ Webpages are represented as directed DOM graphs, and Weisfeiler-Lehman (WL) subt
 | `llm_html(txt)_to_pkl.py` | LLM-generated HTML → DOM graph pickles | 3.2, 4.3.2 |
 | `html_to_txt.py` | Moves generated `.html` files into the `txt/llm` layout (renames to `.txt`) | 4.3.2 |
 | `base_tag+seg2.py` | Tag Count, Semantic Label Count, DOM Statistical and WL h=1/2/3 on the real-world validation set | 5.1 (Tables 5.1, 5.2) |
-| `claude2_4iconip.py` | WL h=1 feature importance and class-wise presence rates | 5.1 (Figure 5.1, Table 5.3) |
-| `claude.py` | DOM statistics analysis and baseline comparison figures | 5.1 (supporting figures) |
+| `wl_feature_importance.py` | WL h=1 feature importance and class-wise presence rates | 5.1 (Figure 5.1, Table 5.3) |
+| `dom_stat_analysis.py` | DOM statistics analysis and baseline comparison figures | 5.1 (supporting figures) |
 | `kcc+.py` | Per-sample prediction comparison across representations | 5.2 (Tables 5.4, 5.5) |
 | `base_tag+seg4llm_upgrade_alltype.py` | Cross-LLM evaluation: 6 representations × 6 LLMs | 5.3 (Tables 5.6, 5.7, Figure 5.2) |
 | `real_vs_llm_analysis.py` | Global DOM statistics (Mann-Whitney U) and WL distribution similarity (cosine, top-100 Jaccard) | 5.4, 5.5 (Figures 5.3–5.6, Table 5.8) |
@@ -75,8 +76,8 @@ python "llm_html(txt)_to_pkl.py"
 
 # 2. 5.1  WL depth comparison and baselines (prints metrics)
 python "base_tag+seg2.py"
-python claude2_4iconip.py          # -> results/feature_importance_wl1.csv, figures
-python claude.py                   # -> results/domstat_summary.csv, figures
+python wl_feature_importance.py          # -> results/feature_importance_wl1.csv, figures
+python dom_stat_analysis.py                   # -> results/domstat_summary.csv, figures
 
 # 3. 5.2  Prediction disagreement
 python "kcc+.py"                   # -> results/prediction_comparison.csv, results/detection_overlap.csv
@@ -92,7 +93,7 @@ python gcn_dom_comparison.py --skip_llm        # -> gcn_comparison/
 ```
 
 Notes:
-- `claude.py` plots the accuracy / recall / F1 of Tag, Semantic and WL h=1–3 from values written in the script, not recomputed.
+- `dom_stat_analysis.py` plots the accuracy / recall / F1 of Tag, Semantic and WL h=1–3 from values written in the script, not recomputed.
 - `real_vs_llm_analysis.py` saves raw Mann-Whitney p-values; apply the Bonferroni threshold α = 0.05 / 48 ≈ 0.001042 to them. Its WL similarity analysis uses all successors (no cap of 5).
 - `gcn_dom_comparison.py` trains for 100 epochs (`--epochs` to change) and reports the final-epoch model.
 
@@ -119,4 +120,4 @@ The LLM-generated webpages were created only for controlled phishing-detection r
 
 ## License
 
-TODO
+CC BY-NC

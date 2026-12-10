@@ -1,6 +1,6 @@
 # DOM 그래프 기반 Weisfeiler-Lehman 특징을 활용한 피싱 웹페이지 탐지
 
-[English](README.md) | **한국어**
+[English](README.en.md) | **한국어**
 
 학위논문 **"DOM Graph-Based Weisfeiler-Lehman Features for Phishing Webpage Detection: Generalization to LLM-Generated Phishing and Structural Analysis"**(한양대학교 컴퓨터·소프트웨어학과)의 실험 코드입니다.
 
@@ -25,8 +25,8 @@
 | `llm_html(txt)_to_pkl.py` | LLM 생성 HTML → DOM 그래프 pickle | 3.2, 4.3.2 |
 | `html_to_txt.py` | 생성된 `.html` 파일을 `txt/llm` 구조로 옮기고 확장자를 `.txt`로 변경 | 4.3.2 |
 | `base_tag+seg2.py` | 실제 검증셋에서 Tag Count, Semantic Label Count, DOM Statistical, WL h=1/2/3 비교 | 5.1 (표 5.1, 5.2) |
-| `claude2_4iconip.py` | WL h=1 특징 중요도와 클래스별 출현 비율 | 5.1 (그림 5.1, 표 5.3) |
-| `claude.py` | DOM 통계 분석 및 비교 그래프 | 5.1 (보조 그림) |
+| `wl_feature_importance.py` | WL h=1 특징 중요도와 클래스별 출현 비율 | 5.1 (그림 5.1, 표 5.3) |
+| `dom_stat_analysis.py` | DOM 통계 분석 및 비교 그래프 | 5.1 (보조 그림) |
 | `kcc+.py` | 표현 방식별 예측 결과를 샘플 단위로 비교 | 5.2 (표 5.4, 5.5) |
 | `base_tag+seg4llm_upgrade_alltype.py` | Cross-LLM 평가: 6개 표현 방식 × 6개 LLM | 5.3 (표 5.6, 5.7, 그림 5.2) |
 | `real_vs_llm_analysis.py` | 전역 DOM 통계(Mann-Whitney U)와 WL 분포 유사도(코사인, 상위 100개 Jaccard) | 5.4, 5.5 (그림 5.3–5.6, 표 5.8) |
@@ -75,8 +75,8 @@ python "llm_html(txt)_to_pkl.py"
 
 # 2. 5.1  WL 깊이 비교와 기준 모델 (결과는 콘솔에 출력)
 python "base_tag+seg2.py"
-python claude2_4iconip.py          # -> results/feature_importance_wl1.csv, 그림
-python claude.py                   # -> results/domstat_summary.csv, 그림
+python wl_feature_importance.py          # -> results/feature_importance_wl1.csv, 그림
+python dom_stat_analysis.py                   # -> results/domstat_summary.csv, 그림
 
 # 3. 5.2  예측 불일치 분석
 python "kcc+.py"                   # -> results/prediction_comparison.csv, results/detection_overlap.csv
@@ -92,7 +92,7 @@ python gcn_dom_comparison.py --skip_llm        # -> gcn_comparison/
 ```
 
 참고:
-- `claude.py`는 Tag, Semantic, WL h=1–3의 정확도·재현율·F1을 다시 계산하지 않고, 스크립트에 적힌 값으로 그래프를 그립니다.
+- `dom_stat_analysis.py`는 Tag, Semantic, WL h=1–3의 정확도·재현율·F1을 다시 계산하지 않고, 스크립트에 적힌 값으로 그래프를 그립니다.
 - `real_vs_llm_analysis.py`는 Mann-Whitney 원시 p-value를 저장합니다. 여기에 Bonferroni 기준 α = 0.05 / 48 ≈ 0.001042를 적용하세요. 이 스크립트의 WL 유사도 분석은 자식 노드를 모두 사용합니다(상한 5개 없음).
 - `gcn_dom_comparison.py`는 100 epoch 학습하며(`--epochs`로 변경 가능), 마지막 epoch 모델 결과를 보고합니다.
 
@@ -120,4 +120,3 @@ LLM 생성 웹페이지는 통제된 피싱 탐지 연구 목적으로만 만들
 ## 라이선스
 
 CC BY-NC
-
