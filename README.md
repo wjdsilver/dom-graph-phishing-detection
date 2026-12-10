@@ -31,11 +31,9 @@
 | `base_tag+seg4llm_upgrade_alltype.py` | Cross-LLM 평가: 6개 표현 방식 × 6개 LLM | 5.3 (표 5.6, 5.7, 그림 5.2) |
 | `real_vs_llm_analysis.py` | 전역 DOM 통계(Mann-Whitney U)와 WL 분포 유사도(코사인, 상위 100개 Jaccard) | 5.4, 5.5 (그림 5.3–5.6, 표 5.8) |
 | `gcn_dom_comparison.py` | GCN-Tag / GCN-Semantic DOM 그래프 분류 모델 | 5.6 (표 5.9) |
-
 | `neighbor_test.py` | 자식 노드 상한(5/10/20/50/제한 없음) × 깊이 그리드 탐색 | 설계 근거 (최대 5개) |
 | `find_top_k.py` | 고유 WL 패턴 수와 상위 k개의 누적 비율 | 설계 근거 (상위 3,000개) |
 | `node_stats.py` | 학습 그래프의 노드 수 통계 | 설계 근거 (10,000 노드 제한) |
-
 | `llm_wl_iconip.py` | ICONIP 논문에 사용한 단일 LLM 평가(Claude Haiku 4.5, WL h=2) | 선행 연구 [ICONIP] |
 
 ## 데이터
@@ -116,8 +114,8 @@ LLM 생성 웹페이지는 통제된 피싱 탐지 연구 목적으로만 만들
 
 ## 관련 논문
 
-- J. Kim, H. Park. *Phishing Webpage Detection using DOM Graph-based Features.* Korea Computer Congress (KCC 2026), pp. 1509–1510.
-- J. Kim, H. Park. *Do Structural Phishing Patterns Generalize to LLM-Generated Webpages?* ICONIP 2026. https://doi.org/10.5281/zenodo.24933453
+- 김정은, 박희진. **DOM 구조 기반 Graph Feature를 이용한 Phishing 웹페이지 탐지.** *KCC 2026 한국컴퓨터종합학술대회 논문집*, pp. 1509–1510, 2026. [[DBpia]](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12929706)
+- J. Kim, H. Park. **Do Structural Phishing Patterns Generalize to LLM-Generated Webpages?** *ICONIP 2026*, 2026. [[DOI]](https://doi.org/10.5281/zenodo.24933453)
 
 ## 라이선스
 
