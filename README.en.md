@@ -1,5 +1,4 @@
 # DOM Graph-Based Weisfeiler-Lehman Features for Phishing Webpage Detection
-# DOM Graph-Based Weisfeiler-Lehman Features for Phishing Webpage Detection
 
 **English** | [한국어](README.md)
 
